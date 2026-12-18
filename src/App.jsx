@@ -1,36 +1,20 @@
-import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import React from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import View from './pages/View'
+import Add from './pages/Add'
+import Edit from './pages/Edit'
 
-import { fetchUsers } from "./features/users/userSlice"; 
-
-import UserForm from "./components/UserForm";
-import UserList from "./components/UserList";
-
-
-
-function App() {
-  const dispatch = useDispatch();
-
-  const [editUser, setEditUser] = useState(null);
-
-  useEffect(() => {
-    dispatch(fetchUsers());
-  }, [dispatch]);
-
+const App = () => {
   return (
-    <div className="container mt-5">
-      <h1 className="text-center mb-4">
-        Redux Toolkit CRUD Application
-      </h1>
-
-      <UserForm
-        editUser={editUser}
-        setEditUser={setEditUser}
-      />
-
-      <UserList setEditUser={setEditUser} />
-    </div>
-  );
+    <BrowserRouter>
+      <Routes>
+          <Route path='/' element={<View/>}/>
+          <Route path='/add' element={<Add/>}/>
+          <Route path='/edit/:stid' element={<Edit/>}/>
+          
+      </Routes>
+    </BrowserRouter>
+  )
 }
 
-export default App;
+export default App
